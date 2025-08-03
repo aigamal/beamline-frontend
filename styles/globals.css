@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-gray-100;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-heading font-bold;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24 px-4;
+  }
+  
+  .bg-gradient-space {
+    background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 50%, #020617 100%);
+  }
+  
+  .bg-gradient-cyber {
+    background: linear-gradient(-45deg, #00ffff, #8b5cf6, #ec4899, #f97316);
+    background-size: 400% 400%;
+  }
+  
+  .bg-gradient-dark {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+  }
+}
+
+/* Custom animations */
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 20px #00ffff; }
+  100% { box-shadow: 0 0 30px #00ffff, 0 0 40px #8b5cf6; }
+}
+
+@keyframes fadeInUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-gradient {
+  animation: gradient 15s ease infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Custom utility classes */
+.text-cyber-cyan { color: #00ffff; }
+.text-cyber-purple { color: #8b5cf6; }
+.text-cyber-pink { color: #ec4899; }
+.text-cyber-green { color: #00ff41; }
+.text-cyber-orange { color: #f97316; }
+
+.bg-cyber-cyan { background-color: #00ffff; }
+.bg-cyber-purple { background-color: #8b5cf6; }
+.bg-cyber-pink { background-color: #ec4899; }
+
+.border-cyber-cyan { border-color: #00ffff; }
+.border-cyber-purple { border-color: #8b5cf6; }
+.border-cyber-pink { border-color: #ec4899; }
+
+/* Focus styles for accessibility */
+@layer base {
+  *:focus {
+    @apply outline-none ring-2 ring-cyan-400 ring-offset-2 ring-offset-gray-950;
+  }
+  
+  button:focus,
+  a:focus {
+    @apply ring-2 ring-cyan-400 ring-offset-2 ring-offset-gray-950;
+  }
+}
